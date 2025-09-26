@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const jobCtrl = require('../controllers/jobController');
+const auth = require('../middleware/authMiddleware');
+const role = require('../middleware/roleMiddleware');
+router.get('/', jobCtrl.getJobs);
+router.get('/:id', jobCtrl.getJob);
+router.post('/', auth, role('seller'), jobCtrl.createJob);
+router.put('/:id', auth, role('seller'), jobCtrl.updateJob);
+router.delete('/:id', auth, role('seller'), jobCtrl.deleteJob);
+module.exports = router;
